@@ -1,0 +1,20 @@
+{
+  "name": "await-port",
+  "version": "1.0.0",
+  "description": "await on ports",
+  "homepage": "https://github.com/sonnyp/await-port#readme",
+  "bugs": {
+    "url": "https://github.com/sonnyp/await-port/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sonnyp/await-port.git"
+  },
+  "license": "ISC",
+  "author": "Sonny Piers <sonny@fastmail.net>",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test.js"
+  }
+}
