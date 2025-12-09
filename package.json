@@ -1,6 +1,6 @@
 {
   "name": "promise-port",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "await on ports",
   "homepage": "https://github.com/sonnyp/promise-port#readme",
   "bugs": {
