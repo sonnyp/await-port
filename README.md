@@ -19,7 +19,7 @@ import { waitPortOpen } from 'await-port';
 
 // port 8080 in unknown state
 await waitPortOpen(8080);
-// port 8080 is definitely open
+// port 8080 is open
 ```
 
 ### `waitPortClose`
@@ -29,7 +29,7 @@ import { waitPortClose } from 'await-port';
 
 // port 8080 in unknown state
 await waitPortClose(8080);
-// port 8080 is definitely closed
+// port 8080 is closed
 ```
 
 ### `isPortOpen`
