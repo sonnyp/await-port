@@ -1,13 +1,13 @@
-# await-port
+# promise-port
 
 **await on ports**
 
 If this doesn't do what you need checkout [wait-port](https://www.npmjs.com/package/wait-port) and [wait-on](https://www.npmjs.com/package/wait-on).
 
-`await-port` is tiny, has no dependencies and no CLI.
+`promise-port` is tiny, has no dependencies and no CLI.
 
 ```sh
-npm install await-port
+npm install promise-port
 ```
 
 ## API
@@ -15,7 +15,7 @@ npm install await-port
 ### `waitPortOpen`
 
 ```js
-import { waitPortOpen } from 'await-port';
+import { waitPortOpen } from 'promise-port';
 
 // port 8080 in unknown state
 await waitPortOpen(8080);
@@ -25,7 +25,7 @@ await waitPortOpen(8080);
 ### `waitPortClose`
 
 ```js
-import { waitPortClose } from 'await-port';
+import { waitPortClose } from 'promise-port';
 
 // port 8080 in unknown state
 await waitPortClose(8080);
@@ -37,7 +37,7 @@ await waitPortClose(8080);
 Returns `true` if the port is open (can be connected to), `false` otherwise.
 
 ```js
-import { isPortOpen } from 'await-port';
+import { isPortOpen } from 'promise-port';
 
 console.log(await isPortOpen(8080)); // true or false
 ```
