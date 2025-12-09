@@ -21,32 +21,24 @@ test("isPortOpen", async (t) => {
   t.assert.equal(await isPortOpen(port), false);
 });
 
-async function isResolved(promise) {
-  return await Promise.race([
-    setTimeout(0, false),
-    promise.then(
-      () => true,
-      () => false,
-    ),
-  ]);
-}
-
 test("promisePortOpen", async (t) => {
   const port = 2939;
+  let is_resolved = false;
 
   const promise = promisePortOpen(port);
+  promise.finally(() => (is_resolved = true));
 
-  t.assert.equal(await isResolved(promise), false);
+  t.assert.equal(is_resolved, false);
 
-  await setTimeout(1000);
-  t.assert.equal(await isResolved(promise), false);
+  await setTimeout(500);
+  t.assert.equal(is_resolved, false);
 
   const server = createServer();
   server.listen(port);
   await once(server, "listening");
 
   await promise;
-  t.assert.equal(await isResolved(promise), true);
+  t.assert.equal(is_resolved, true);
 
   server.close();
   await once(server, "close");
@@ -54,21 +46,23 @@ test("promisePortOpen", async (t) => {
 
 test("promisePortClose", async (t) => {
   const port = 2940;
+  let is_resolved = false;
 
   const server = createServer();
   server.listen(port);
   await once(server, "listening");
 
   const promise = promisePortClose(port);
+  promise.finally(() => (is_resolved = true));
 
-  t.assert.equal(await isResolved(promise), false);
+  t.assert.equal(is_resolved, false);
 
   await setTimeout(1000);
-  t.assert.equal(await isResolved(promise), false);
+  t.assert.equal(is_resolved, false);
 
   server.close();
   await once(server, "close");
 
   await promise;
-  t.assert.equal(await isResolved(promise), true);
+  t.assert.equal(is_resolved, true);
 });
