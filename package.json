@@ -1,5 +1,5 @@
 {
-  "name": "await-port",
+  "name": "promise-port",
   "version": "1.0.0",
   "description": "await on ports",
   "homepage": "https://github.com/sonnyp/await-port#readme",

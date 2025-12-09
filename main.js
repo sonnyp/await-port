@@ -1,6 +1,6 @@
-import { Socket } from "net";
-import { setTimeout } from "timers/promises";
-import { once } from "events";
+import { Socket } from "node:net";
+import { setTimeout } from "node:timers/promises";
+import { once } from "node:events";
 
 export async function isPortOpen(port) {
   const sock = new Socket();
